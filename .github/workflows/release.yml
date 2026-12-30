@@ -14,8 +14,12 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # due to shortage of macOS runners, we only test on Ubuntu + oldest python on macOS
+        os: [ubuntu-latest]
         python: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          - os: macos-latest
+            python: "3.10"
     steps:
       - uses: actions/checkout@v6
         with:
