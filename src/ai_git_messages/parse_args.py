@@ -27,7 +27,7 @@ def parse_args() -> argparse.Namespace:
     ai_source_mutex_group.add_argument("--debug-mode", "-D", dest="ai_source", action="store_const", const=AiSource.DEBUG, help="use the debug mode")
     parser.set_defaults(ai_source=AiSource.CLAUDE)
 
-    parser.add_argument("--editable", '-e', action="store_true", default=False, help="allow the user to edit the generated response (default: %(default)s)")
+    parser.add_argument("--editable", '-e', action="store_true", default=False, help="allow the user to edit the generated response; skipped when there is no terminal (default: %(default)s)")
     
     output_type_group = parser.add_argument_group("output type choices")
     output_type_mutex_group = output_type_group.add_mutually_exclusive_group()

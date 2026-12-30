@@ -63,7 +63,24 @@ def _edit_json_str(json_str: str) -> Optional[str]:
         if os.path.exists(f.name):
             os.unlink(f.name)
 
+def _has_terminal() -> bool:
+    """True if there is a controlling terminal for the editor to run on."""
+    try:
+        os.close(os.open("/dev/tty", os.O_RDWR))
+    except OSError:
+        return False
+    return True
+
 def get_edited_response(resp_str: str, verbosity: int = 0) -> str:
+    """Let the user revise the response in their editor.
+
+    Without a controlling terminal (an agent, a script) nobody can edit or
+    answer the retry prompt, so the response is returned unchanged.
+    """
+    if not _has_terminal():
+        log_console.log("No terminal: response not edited", style="yellow")
+        return resp_str
+
     s = resp_str
     while True:
         s = _edit_json_str(s)
